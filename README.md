@@ -41,4 +41,4 @@ Links will be shared in the group. Please push your work every week too, so we c
 
 ## Stuck?
 
-That's completely normal. Ask in the group: there are no silly questions here. Mentors: **Maulik Jain** and **Akshita**.
+That's completely normal. Ask in the group: there are no silly questions here. Mentors: **Maulik** and **Akshita**.
