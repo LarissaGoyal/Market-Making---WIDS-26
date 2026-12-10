@@ -43,7 +43,7 @@ Check it worked: `python --version` on Windows, `python3 --version` on Mac and L
 ## 5. Fork the project
 A fork is your own copy of the project on GitHub.
 
-1. Open [github.com/MaulikJain07/making-markets](https://github.com/MaulikJain07/making-markets).
+1. Open [github.com/MaulikJain07/making-markets](github.com/MaulikJain07/Market-Making---WIDS-26).
 2. Click **Fork** (top right) → **Create fork**.
 
 ## 6. Clone your fork with VS Code
@@ -51,7 +51,7 @@ Cloning downloads your fork to your laptop.
 
 1. In VS Code: `Ctrl+Shift+P` (`Cmd+Shift+P` on Mac) → type **Git: Clone** → **Clone from GitHub**.
 2. Sign in to GitHub when asked. This also lets you push later without passwords.
-3. Pick `your-username/making-markets`, choose a folder, then click **Open**.
+3. Pick `your-username/Market-Making---WIDS-26`, choose a folder, then click **Open**.
 
 ## 7. Install the libraries
 Open the terminal inside VS Code: **Terminal → New Terminal**. Then run these one at a time.
