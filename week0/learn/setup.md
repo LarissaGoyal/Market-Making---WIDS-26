@@ -43,7 +43,7 @@ Check it worked: `python --version` on Windows, `python3 --version` on Mac and L
 ## 5. Fork the project
 A fork is your own copy of the project on GitHub.
 
-1. Open [github.com/MaulikJain07/making-markets](github.com/MaulikJain07/Market-Making---WIDS-26).
+1. Open [github.com/MaulikJain07/making-markets](https://github.com/MaulikJain07/Market-Making---WIDS-26).
 2. Click **Fork** (top right) → **Create fork**.
 
 ## 6. Clone your fork with VS Code
