@@ -21,7 +21,10 @@ def total_cost(trades):
     Hint: loop over the list and unpack each tuple:  for price, qty in trades:
     """
     # TODO
-    raise NotImplementedError("warm-up: write total_cost")
+    ans = 0
+    for price, qty in trades:
+        ans+=price*qty
+    return ans
 
 
 def count_sides(orders):
@@ -34,7 +37,10 @@ def count_sides(orders):
              count_sides([]) -> {"buy": 0, "sell": 0}
     """
     # TODO
-    raise NotImplementedError("warm-up: write count_sides")
+    ans = {"buy":0, "sell":0}
+    for order in orders:
+        ans[order["side"]]+=order["qty"]
+    return ans
 
 
 def best_quotes(bids, asks):
@@ -46,7 +52,15 @@ def best_quotes(bids, asks):
              best_quotes([], [101]) -> (None, 101)
     """
     # TODO
-    raise NotImplementedError("warm-up: write best_quotes")
+    try:
+        best_bid = max(bids)
+    except ValueError:
+        best_bid = None
+    try:
+        best_ask = min(asks)
+    except ValueError:
+        best_ask = None
+    return (best_bid, best_ask)
 
 
 def clean_prices(raw):
@@ -58,7 +72,14 @@ def clean_prices(raw):
     Hint: float("N/A") raises a ValueError. Look up try / except.
     """
     # TODO
-    raise NotImplementedError("warm-up: write clean_prices")
+    result = []
+    for x in raw:
+        try:
+            y = float(x)
+            result.append(y)
+        except ValueError:
+            continue
+    return result
 
 
 # ====================== Part B: NumPy (no loops!) ======================
@@ -74,8 +95,8 @@ def returns(prices):
     Hint: prices[1:] and prices[:-1] are the array shifted by one.
     """
     # TODO
-    raise NotImplementedError("warm-up: write returns")
-
+    result = (prices[1:]-prices[:-1])/prices[:-1]
+    return result
 
 def moving_average(prices, window):
     """Return the average of every `window` consecutive prices.
@@ -85,8 +106,7 @@ def moving_average(prices, window):
     Hint: np.cumsum helps, or look up np.convolve. A loop is fine here if you're stuck.
     """
     # TODO
-    raise NotImplementedError("warm-up: write moving_average")
-
+    return np.convolve(prices, np.ones(window)/window, mode="valid")
 
 def big_moves(prices, threshold):
     """Return the indexes i where the price jumped by MORE than `threshold`
@@ -96,8 +116,7 @@ def big_moves(prices, threshold):
     Hint: np.diff, np.abs, then a boolean mask with np.where. Mind the off-by-one!
     """
     # TODO
-    raise NotImplementedError("warm-up: write big_moves")
-
+    return np.where(np.abs(np.diff(prices)) > threshold)[0] + 1
 
 def normalize(x):
     """Subtract the mean and divide by the standard deviation (use np.std).
@@ -106,8 +125,7 @@ def normalize(x):
     Example: normalize(np.array([1, 2, 3])) -> array([-1.2247, 0., 1.2247])
     """
     # TODO
-    raise NotImplementedError("warm-up: write normalize")
-
+    return (x-np.mean(x))/np.std(x)
 
 def max_drawdown(pnl):
     """Return the biggest fall from a previous peak, as a positive number.
@@ -118,4 +136,4 @@ def max_drawdown(pnl):
     Hint: np.maximum.accumulate(pnl) gives the highest value seen so far at each step.
     """
     # TODO
-    raise NotImplementedError("warm-up: write max_drawdown")
+    return np.max(np.maximum.accumulate(pnl)-pnl)
